@@ -1,6 +1,5 @@
 <script lang="ts">
   import { page } from '$app/stores';
-  import HelpIcon from 'carbon-icons-svelte/lib/Help.svelte';
   import LicenseDraft from 'carbon-icons-svelte/lib/LicenseDraft.svelte';
   import Explore from 'carbon-icons-svelte/lib/Explore.svelte';
   import HomeIcon from '$lib/components/Icons/HomeIcon.svelte';
@@ -121,12 +120,7 @@
       </div>
       <span class="flex-grow" />
       <ul class="my-5 pb-5 px-4">
-        <a href="/lms" class="text-black" on:click={toggleSidebar}>
-          <li class="flex items-center py-3 px-4 mb-2 rounded">
-            <HelpIcon size={20} class="carbon-icon dark:text-white" />
-            <p class="dark:text-white ml-2">{$t('lms_navigation.help')}</p>
-          </li>
-        </a>
+        
         <button
           class="w-full"
           on:click={() => {

@@ -1,5 +1,9 @@
 import { supabase } from '$lib/utils/functions/supabase';
 import type { ExerciseSubmissions } from '$lib/utils/types';
+import { config } from '$lib/config';
+import { profile } from '$lib/utils/store/user';
+import { showCoinAnimation } from '$lib/utils/store/animation';
+import { getProfile } from '$lib/utils/functions/appSetup'; // Import getProfile
 
 export function fetchSubmissionStatus() {
   return supabase.from('submissionstatus').select(`*`);
@@ -102,7 +106,47 @@ export async function updateSubmission(
     toUpdate.total = total;
   }
 
-  return supabase.from('submission').update(toUpdate, otherArgs).match({ id });
+  const { data, error: updateError } = await supabase.from('submission').update(toUpdate, otherArgs).match({ id });
+
+  if (updateError) {
+    console.error('Error updating submission:', updateError);
+    throw new Error('Failed to update submission.');
+  }
+
+  // If the submission is graded (status_id: 3), award coins
+  if (status_id === 3) { // Assuming 3 is the ID for 'Graded' status
+    const userId = profile.id;
+    const submissionData = data && data[0];
+    const quizId = submissionData?.exercise_id; // Assuming exercise_id can serve as quizId
+    const pointsEarned = total; // Use the total points from the submission
+
+    if (userId && quizId && typeof pointsEarned === 'number') {
+      try {
+        const response = await fetch(`${config.backendUrl}/course/award-coins`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ quizId, userId, pointsEarned })
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          console.error('Error awarding coins:', errorData);
+        } else {
+          const result = await response.json();
+          console.log('Coins awarded successfully:', result);
+          showCoinAnimation(result.awardedCoins);
+          // Refresh user profile to update coin balance in the store
+          getProfile();
+        }
+      } catch (error) {
+        console.error('Network error while awarding coins:', error);
+      }
+    }
+  }
+
+  return { data, error: updateError };
 }
 
 export async function deleteSubmission(id: string) {

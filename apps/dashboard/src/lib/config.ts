@@ -5,5 +5,6 @@ export const config: ConfigType = {
   supabaseConfig: {
     url: env.PUBLIC_SUPABASE_URL || 'http://localhost:54321',
     anonKey: env.PUBLIC_SUPABASE_ANON_KEY || 'anon-key'
-  }
+  },
+  backendUrl: env.PUBLIC_BACKEND_URL || 'http://localhost:8000'
 };

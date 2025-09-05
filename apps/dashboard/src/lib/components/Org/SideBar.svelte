@@ -12,7 +12,6 @@
   import { ChevronRight } from 'carbon-icons-svelte';
   // import { SettingsAdjust } from 'carbon-icons-svelte';
   import ForumIcon from 'carbon-icons-svelte/lib/Forum.svelte';
-  import HelpIcon from 'carbon-icons-svelte/lib/Help.svelte';
 
   import { goto } from '$app/navigation';
   import ProfileMenu from '$lib/components/Org/ProfileMenu/index.svelte';
@@ -71,6 +70,7 @@
     //   isActive: $page.url.pathname.includes(`${$currentOrgPath}/audience`),
     //   show: true
     // },
+  
   ];
 </script>
 
@@ -109,6 +109,8 @@
                     <ForumIcon size={20} class="carbon-icon fill-[#000] dark:fill-[#fff]" />
                   {:else if menuItem.path === '/quiz'}
                     <QuizIcon />
+                  {:else if menuItem.path === '/lms'}
+                    <HomeIcon />
                   {/if}
                   <p class="text-sm font-medium">{menuItem.label}</p>
                 </li>
@@ -120,13 +122,7 @@
       <span class="flex-grow" />
 
       <ul class="my-5 px-4 pb-5">
-        <a href={$currentOrgPath} class="text-black no-underline" on:click={toggleSidebar}>
-          <li class="mb-2 flex items-center rounded px-2.5 py-1.5">
-            <HelpIcon size={20} class="carbon-icon dark:text-white" />
-            <p class="ml-2.5 text-sm font-medium dark:text-white">{$t('org_navigation.help')}</p>
-          </li>
-        </a>
-
+        
         <button
           class="w-full"
           on:click={() => {
@@ -151,6 +147,11 @@
               <p class="max-w-full truncate text-sm font-medium dark:text-white">
                 {$profile.fullname}
               </p>
+            </div>
+            <div class="flex items-center gap-1">
+              <!-- Coin Icon Placeholder -->
+              <span class="text-yellow-500">&#x20BF;</span> <!-- Unicode for a coin icon -->
+              <p class="text-sm font-medium dark:text-white">{$profile.coins || 0}</p>
             </div>
             <div>
               <ChevronRight />

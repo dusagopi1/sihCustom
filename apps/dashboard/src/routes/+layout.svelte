@@ -13,6 +13,7 @@
   import { PageRestricted } from '$lib/components/Page';
   import PageLoadProgressBar from '$lib/components/Progress/PageLoadProgressBar.svelte';
   import Snackbar from '$lib/components/Snackbar/index.svelte';
+  import CoinAnimation from '$lib/components/CoinAnimation/index.svelte';
   import { isCoursesPage, isLMSPage, isOrgPage, toggleBodyByMode } from '$lib/utils/functions/app';
   import { getProfile, setupAnalytics } from '$lib/utils/functions/appSetup';
   import hideNavByRoute from '$lib/utils/functions/routes/hideNavByRoute';
@@ -124,6 +125,7 @@
 <Theme bind:theme={carbonTheme} />
 
 <Snackbar />
+<CoinAnimation />
 
 {#if data.org?.is_restricted || $currentOrg.is_restricted}
   <PageRestricted />

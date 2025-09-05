@@ -33,6 +33,7 @@
   import Analytics from './Submissions/index.svelte';
   import UpdateDescription from './UpdateDescription.svelte';
   import ViewMode from './ViewMode.svelte';
+  import { browser } from '$app/environment';
 
   export let exerciseId = '';
   export let path = '';
@@ -81,7 +82,9 @@
 
   $: onSelectedIndexChange(selectedIndex);
   function onSelectedIndexChange(index: number) {
-    goto($page.url.pathname + '?tabIndex=' + index);
+    if (browser) {
+      goto($page.url.pathname + '?tabIndex=' + index);
+    }
   }
 
   onMount(() => {

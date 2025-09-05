@@ -509,7 +509,8 @@ CREATE TABLE IF NOT EXISTS "public"."profile" (
     "goal" character varying,
     "source" character varying,
     "metadata" "json",
-    "telegram_chat_id" bigint
+    "telegram_chat_id" bigint,
+    "coins" bigint DEFAULT '0'::bigint NOT NULL
 );
 
 ALTER TABLE "public"."profile" OWNER TO "postgres";

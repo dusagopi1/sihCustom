@@ -7,7 +7,8 @@ const PUBLIC_ROUTES = [
   'teacher_student_buycourse',
   '/api/polar',
   '/api/lmz',
-  '/api/verify'
+  '/api/verify',
+  '/.well-known' // Add .well-known to public routes
 ];
 
 function isPublicRoute(pathname: string) {
