@@ -1,0 +1,101 @@
+<script>
+  import { globalStore } from '$lib/utils/store/app';
+  import { user, profile, defaultProfileState, defaultUserState } from '$lib/utils/store/user';
+  import {
+    currentOrg,
+    orgs,
+    defaultCurrentOrgState,
+    currentOrgDomain,
+    currentOrgPath
+  } from '$lib/utils/store/org';
+  import { ChevronDown, Settings } from 'carbon-icons-svelte';
+  import Logout from 'carbon-icons-svelte/lib/Logout.svelte';
+  import Rocket from 'carbon-icons-svelte/lib/Rocket.svelte';
+  import NewTab from 'carbon-icons-svelte/lib/NewTab.svelte';
+  import { goto } from '$app/navigation';
+  import { profileMenu } from '../store';
+  import { supabase } from '$lib/utils/functions/supabase';
+  import { capturePosthogEvent } from '$lib/utils/services/posthog';
+  import { t } from '$lib/utils/functions/translations';
+  import posthog from 'posthog-js';
+
+  async function logout() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.error('Error logging out: ', error);
+    }
+
+    currentOrg.set(defaultCurrentOrgState);
+    orgs.set([]);
+    user.set(defaultUserState);
+    profile.set(defaultProfileState);
+
+    capturePosthogEvent('user_logged_out');
+    posthog.reset();
+
+    closeMenu();
+
+    goto('/login');
+  }
+
+  function closeMenu() {
+    $profileMenu.open = false;
+  }
+</script>
+
+<div class="md:px-4 md:py-4 py-2 px-2 rounded-md cursor-pointer">
+  <div class="border-b py-3 space-y-4">
+    <p class="text-xs font-semibold text-gray-500">{$t('profileMenu.profile')}</p>
+    <a
+      href={`${!$globalStore.isOrgSite ? $currentOrgPath : '/lms'}/settings`}
+      class="flex items-center justify-between hover:no-underline"
+      on:click={closeMenu}
+    >
+      <span class="flex items-center gap-2 max-w-[70%]">
+        <img src={$profile.avatar_url} alt="profile" class="h-8 w-8 rounded-full" />
+        <div>
+          <p class="text-sm font-semibold w-[80%] truncate">{$profile.fullname}</p>
+          <p class="text-xs w-[80%] truncate">{$profile.email}</p>
+        </div>
+      </span>
+      <div>
+        <Settings size={20} />
+      </div>
+    </a>
+  </div>
+  {#if !$globalStore.isOrgSite}
+    <div class="border-b py-3 space-y-4">
+      <p class="text-xs font-semibold text-gray-500">{$t('profileMenu.current_org')}</p>
+      <a
+        href={`${$currentOrgPath}/settings?tab=org`}
+        class="flex items-center justify-between hover:no-underline"
+        on:click={closeMenu}
+      >
+        <span class="flex items-center gap-2 max-w-[70%]">
+          <div
+            class="flex items-center justify-center h-8 w-8 p-4 bg-blue-900 text-white font-semibold rounded-lg"
+          >
+            {$currentOrg.shortName}
+          </div>
+          <div>
+            <p class="text-sm font-semibold w-[80%] truncate">{$currentOrg.name}</p>
+            <p class="text-xs w-[80%] truncate">
+              {$currentOrgDomain}
+            </p>
+          </div>
+        </span>
+        <div>
+          <Settings size={20} />
+        </div>
+      </a>
+    </div>
+  {/if}
+
+  <button on:click={logout} class="w-full pt-3 space-y-4">
+    <span class="flex items-center gap-2">
+      <Logout />
+      <p class="text-sm font-semibold">{$t('settings.profile.logout')}</p>
+    </span>
+  </button>
+</div>
