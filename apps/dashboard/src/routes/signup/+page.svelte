@@ -55,10 +55,7 @@
       });
       console.log('session', session);
 
-      if (error) {
-        submitError = error.message;
-        return;
-      }
+      if (error) throw error;
 
       const { user: authUser } = session || {};
       if (!authUser) {

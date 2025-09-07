@@ -15,11 +15,7 @@
   const supabase = getSupabase();
   const animate = 'transition delay-75 duration-300 ease-in-out';
   const areas = [
-    {
-      title: 'Access',
-      description:
-        'Quickly find any material you need to get your job done. ClassroomIO offers the All-in-on-platform'
-    },
+  
     {
       title: 'Analytics',
       description:

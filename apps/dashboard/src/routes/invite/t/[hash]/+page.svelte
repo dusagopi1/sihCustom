@@ -173,7 +173,7 @@
         bind:value={fields.name}
         type="text"
         autoFocus={true}
-        placeholder="e.g Joke Silva"
+        placeholder="e.g Varshit"
         className="mb-6"
         inputClassName="w-full"
         isDisabled={loading}

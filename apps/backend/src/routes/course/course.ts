@@ -6,7 +6,6 @@ import { katexRouter } from '$src/routes/course/katex';
 import { lessonRouter } from '$src/routes/course/lesson';
 import { presignRouter } from '$src/routes/course/presign';
 import { z } from 'zod';
-import { awardCoinsForQuiz } from '$src/services/awardCoins';
 
 export const courseRouter = new Hono();
 
@@ -33,33 +32,6 @@ courseRouter.post('/download/content', async (c: Context) => {
     );
   } catch (error) {
     console.error('Error generating course PDF:', error);
-    return c.json(
-      {
-        success: false,
-        error: error instanceof Error ? error.message : 'Unknown error occurred',
-        details: error
-      },
-      400
-    );
-  }
-});
-
-const ZAwardCoinsRequest = z.object({
-  quizId: z.string().uuid(),
-  userId: z.string().uuid(),
-  pointsEarned: z.number()
-});
-
-courseRouter.post('/award-coins', async (c: Context) => {
-  try {
-    const data = await c.req.json();
-    const { quizId, userId, pointsEarned } = ZAwardCoinsRequest.parse(data);
-
-    const awardedCoins = await awardCoinsForQuiz(quizId, userId, pointsEarned);
-
-    return c.json({ success: true, awardedCoins });
-  } catch (error) {
-    console.error('Error awarding coins:', error);
     return c.json(
       {
         success: false,

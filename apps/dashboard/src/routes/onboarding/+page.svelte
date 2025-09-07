@@ -266,7 +266,7 @@
               bind:value={fields.fullname}
               name="fullname"
               type="text"
-              placeholder="e.g Joke Silva"
+              placeholder="e.g Varshit"
               className="mb-5 w-full"
               labelClassName="text-lg font-normal"
               errorMessage={errors.fullname}

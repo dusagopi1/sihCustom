@@ -160,7 +160,7 @@ export async function getProfile({
 
       // On invite page, don't go to onboarding
       if (!path.includes('invite')) {
-        goto(ROUTE.DASHBOARD);
+        goto(ROUTE.ONBOARDING);
       }
     }
 
